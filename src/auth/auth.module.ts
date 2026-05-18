@@ -1,5 +1,5 @@
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { AuthService } from './auth.service';
@@ -42,7 +42,7 @@ const JWT_OPTIONS = {
     JwtModule.registerAsync(JWT_OPTIONS),
     MailModule,
     ConfigModule,
-    UserModule,
+    forwardRef(() => UserModule),
     PassportModule,
   ],
   controllers: [AuthController, AuthPublicController],

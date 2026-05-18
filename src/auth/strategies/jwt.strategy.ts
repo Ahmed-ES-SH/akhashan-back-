@@ -5,8 +5,13 @@ import { ConfigService } from '@nestjs/config';
 import { UserService } from '../../user/user.service';
 import { RequestWithToken } from '../guards/auth.guard';
 
-const cookieExtractor = (req: RequestWithToken): string | null => {
-  return req?.cookies?.['sanad_auth_token'] ?? null;
+const jwtExtractor = (req: RequestWithToken): string | null => {
+  // Support both cookie and Bearer token extraction
+  return (
+    req?.cookies?.['auth_token'] ??
+    req.headers['authorization']?.replace('Bearer ', '') ??
+    null
+  );
 };
 
 @Injectable()
@@ -16,7 +21,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     private readonly usersService: UserService,
   ) {
     super({
-      jwtFromRequest: cookieExtractor,
+      jwtFromRequest: jwtExtractor,
       ignoreExpiration: false,
       secretOrKey: configService.get<string>('JWT_SECRET')!,
       passReqToCallback: false,

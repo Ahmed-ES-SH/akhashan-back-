@@ -8,5 +8,5 @@ export const databaseConfig: TypeOrmModuleOptions = {
   password: process.env.DB_PASSWORD || 'strong_password',
   database: process.env.DB_NAME || 'app_db',
   autoLoadEntities: true,
-  synchronize: false,
+  synchronize: process.env.NODE_ENV !== 'production',
 };

@@ -11,7 +11,7 @@ import { AuthService } from '../auth.service';
 import { Reflector } from '@nestjs/core';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
 
-const COOKIE_NAME = 'sanad_auth_token';
+const COOKIE_NAME = 'auth_token';
 
 export interface RequestWithToken extends Request {
   cookies: Record<string, string>;

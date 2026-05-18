@@ -35,13 +35,13 @@ export class AuthController {
     @Res() res: Response,
     @GetUser() user: User,
   ) {
-    const token = req.cookies?.['sanad_auth_token'];
+    const token = req.cookies?.['auth_token'];
 
     if (token) {
       await this.authService.logout(token, user.id.toString());
     }
 
-    res.clearCookie('sanad_auth_token', {
+    res.clearCookie('auth_token', {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',

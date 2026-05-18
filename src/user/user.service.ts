@@ -48,10 +48,7 @@ export class UserService {
     };
   }
 
-  async findAll(
-    filterOptions: FilterOptionsDto,
-    currentUserId: number,
-  ) {
+  async findAll(filterOptions: FilterOptionsDto, currentUserId: number) {
     const { role, search, status } = filterOptions;
 
     const where: FindOptionsWhere<User> = {

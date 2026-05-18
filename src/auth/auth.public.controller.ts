@@ -37,7 +37,7 @@ export class AuthPublicController {
   async normalLogin(@Body() dto: LoginDto, @Res() res: Response) {
     const result = await this.authService.login(dto);
 
-    res.cookie('sanad_auth_token', result.access_token, {
+    res.cookie('auth_token', result.access_token, {
       httpOnly: true,
       secure: true,
       sameSite: 'lax',
@@ -106,7 +106,7 @@ export class AuthPublicController {
       avatar: req.user.avatar,
     });
 
-    res.cookie('sanad_auth_token', result.access_token, {
+    res.cookie('auth_token', result.access_token, {
       httpOnly: true,
       secure: true,
       sameSite: 'lax',
