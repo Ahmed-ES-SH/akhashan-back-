@@ -4,6 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { ScheduleModule } from '@nestjs/schedule';
 import { databaseConfig } from './config/database.config';
 import { throttlerConfig } from './config/throttler.config';
 import { AuthModule } from './auth/auth.module';
@@ -17,6 +18,8 @@ import { ContactMessagesModule } from './contact-messages/contact-messages.modul
 import { CountriesModule } from './countries/countries.module';
 import { PublicModule } from './public/public.module';
 import { MailModule } from './mail/mail.module';
+import { HostingConfigModule } from './hosting-config/hosting-config.module';
+import { HostingNotificationTask } from './hosting-notification/hosting-notification.task';
 
 @Module({
   imports: [
@@ -26,6 +29,7 @@ import { MailModule } from './mail/mail.module';
     }),
     TypeOrmModule.forRoot(databaseConfig),
     ThrottlerModule.forRoot(throttlerConfig),
+    ScheduleModule.forRoot(),
     AuthModule,
     UserModule,
     HomePageContentModule,
@@ -37,8 +41,9 @@ import { MailModule } from './mail/mail.module';
     CountriesModule,
     PublicModule,
     MailModule,
+    HostingConfigModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, HostingNotificationTask],
 })
 export class AppModule {}

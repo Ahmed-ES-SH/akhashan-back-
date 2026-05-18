@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
@@ -15,6 +15,8 @@ import { MailService } from '../mail/mail.service';
 
 @Injectable()
 export class ContactMessagesService {
+  private readonly logger = new Logger(ContactMessagesService.name);
+
   constructor(
     @InjectRepository(ContactMessage)
     private readonly contactMessageRepository: Repository<ContactMessage>,
@@ -72,8 +74,11 @@ export class ContactMessagesService {
         country: saved.country,
         message: saved.message,
       })
-      .catch(() => {
-        // Log but do not fail the request if email sending fails
+      .catch((err: unknown) => {
+        this.logger.error(
+          'Failed to send admin notification email for new contact message',
+          (err as Error).message,
+        );
       });
 
     return saved;

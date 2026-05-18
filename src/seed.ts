@@ -7,6 +7,7 @@ import { ProcessStep } from './process-steps/schema/process-step.schema';
 import { Service } from './services/schema/service.schema';
 import { Country, CountryRegion } from './countries/schema/country.schema';
 import { ContactMessage } from './contact-messages/schema/contact-message.schema';
+import { HostingConfig } from './hosting-config/schema/hosting-config.schema';
 
 /**
  * Build a TypeORM DataSource that registers all entities.
@@ -28,6 +29,7 @@ function createDataSource(): DataSource {
       Service,
       Country,
       ContactMessage,
+      HostingConfig,
     ],
     synchronize: false,
     logging: false,
@@ -42,53 +44,57 @@ const HOME_PAGE_CONTENT: Partial<HomePageContent> = {
   hero_background_image_ar: '/Hero-image.webp',
   hero_badge_en: 'Trusted & Certified',
   hero_badge_ar: 'موثوق ومعتمد',
-  hero_heading_en: 'Your Trusted Partner for Business Setup',
-  hero_heading_ar: 'شريكك الموثوق لتأسيس الأعمال',
-  hero_highlight_text_en: 'Business Setup',
-  hero_highlight_text_ar: 'تأسيس الأعمال',
+  hero_heading_en: 'Premier Recruitment & Manpower Services',
+  hero_heading_ar: 'أفضل شركة استقدام عمالة بالمملكة',
+  hero_highlight_text_en: 'Manpower Services',
+  hero_highlight_text_ar: 'عمالة بالمملكة',
   hero_description_en:
-    'We provide comprehensive <strong>business licensing</strong> and company formation services across the GCC with expert guidance at every step.',
+    "One of the Kingdom's leading manpower recruitment companies operating to the highest international and professional standards.",
   hero_description_ar:
-    'نقدم خدمات <strong>الترخيص التجاري</strong> وتأسيس الشركات الشاملة في دول الخليج مع إرشاد خبراء في كل خطوة.',
-  hero_license_en: 'Licensed & Regulated by Official Authorities',
-  hero_license_ar: 'مرخص ومنظم من الجهات الرسمية',
-  hero_cta_primary_en: 'Get Started',
-  hero_cta_primary_ar: 'ابدأ الآن',
+    'يعتبر من أفضل شركات استقدام العمالة بالمملكة بمعايير دولية ومهنية عالية',
+  hero_license_en:
+    'Licensed by the Ministry of Human Resources & Social Development and the Musaned platform',
+  hero_license_ar: 'مرخص من وزارة الموارد البشرية والتنمية الاجتماعية ومنصة مساند',
+  hero_cta_primary_en: 'Contact Us',
+  hero_cta_primary_ar: 'تواصل معنا',
   hero_whatsapp_number: '966500000000',
   hero_cta_whatsapp_en: 'WhatsApp',
   hero_cta_whatsapp_ar: 'واتساب',
   stats_label_en: 'Our Numbers',
-  stats_label_ar: 'أرقامنا',
-  stats_heading_en: 'Trusted by Thousands',
-  stats_heading_ar: 'موثوق من الآلاف',
-  stats_description_en: 'We deliver excellence across every project',
-  stats_description_ar: 'نقدم التميز في كل مشروع',
-  licensing_label_en: 'Licensing',
-  licensing_label_ar: 'الترخيص',
-  licensing_heading_en: 'Licensing Services',
-  licensing_heading_ar: 'خدمات الترخيص',
+  stats_label_ar: 'إحصائياتنا',
+  stats_heading_en: 'Numbers That Speak of Trust',
+  stats_heading_ar: 'أرقام تتحدث عن الثقة',
+  stats_description_en:
+    'Years of experience and commitment in global manpower recruitment — serving clients across the Kingdom.',
+  stats_description_ar: 'سنوات من الخبرة والالتزام في مجال استقدام العمالة حول العالم',
+  licensing_label_en: 'Licenses & Certifications',
+  licensing_label_ar: 'تراخيص واعتمادات',
+  licensing_heading_en: 'Officially Accredited',
+  licensing_heading_ar: 'معتمدون رسمياً',
   licensing_description_en:
-    'Complete licensing support for your business needs',
-  licensing_description_ar: 'دعم ترخيص شامل لاحتياجات عملك',
-  process_label_en: 'Process',
-  process_label_ar: 'العملية',
-  process_heading_en: 'How It Works',
-  process_heading_ar: 'كيف يعمل',
-  process_description_en: 'Simple steps to get your business up and running',
-  process_description_ar: 'خطوات بسيطة لتشغيل عملك',
-  services_header_label_en: 'Services',
-  services_header_label_ar: 'الخدمات',
-  services_header_heading_en: 'Our Services',
-  services_header_heading_ar: 'خدماتنا',
+    'Operating under official oversight and licenses to ensure the highest standards of quality and reliability.',
+  licensing_description_ar: 'نعمل تحت إشراف ورخص رسمية لضمان أعلى معايير الجودة والموثوقية',
+  process_label_en: 'How It Works',
+  process_label_ar: 'كيف نعمل',
+  process_heading_en: 'Simple, Transparent Process',
+  process_heading_ar: 'عملية بسيطة وشفافة',
+  process_description_en:
+    'From your request to worker arrival — we manage every step with care and professionalism.',
+  process_description_ar: 'من طلبك إلى وصول العامل — ندير كل خطوة بعناية واحترافية',
+  services_header_label_en: 'What We Offer',
+  services_header_label_ar: 'خدماتنا',
+  services_header_heading_en: 'Comprehensive Recruitment Solutions',
+  services_header_heading_ar: 'حلول استقدام شاملة',
   services_header_description_en:
-    'Explore what we offer to help your business grow',
-  services_header_description_ar: 'استكشف ما نقدمه لمساعدة عملك على النمو',
-  countries_header_label_en: 'Countries',
-  countries_header_label_ar: 'الدول',
-  countries_header_heading_en: 'Destinations',
-  countries_header_heading_ar: 'الوجهات',
-  countries_header_description_en: 'Countries we serve with dedicated support',
-  countries_header_description_ar: 'الدول التي نخدمها بدعم مخصص',
+    'From domestic staffing to corporate workforce solutions — we cover the full spectrum of recruitment needs.',
+  services_header_description_ar: 'من العمالة المنزلية إلى حلول القوى العاملة للشركات — نغطي جميع احتياجات الاستقدام',
+  countries_header_label_en: 'Source Countries',
+  countries_header_label_ar: 'الدول المصدرة',
+  countries_header_heading_en: 'Global Reach, Local Expertise',
+  countries_header_heading_ar: 'انتشار عالمي وخبرة محلية',
+  countries_header_description_en:
+    'We partner with trusted agencies across 15+ countries to bring you the best talent from around the world.',
+  countries_header_description_ar: 'نحن نتعاون مع وكالات موثوقة في أكثر من ١٥ دولة لتقديم أفضل الكفاءات من جميع أنحاء العالم',
 };
 
 const STAT_ITEMS: Partial<StatItem>[] = [
@@ -96,65 +102,65 @@ const STAT_ITEMS: Partial<StatItem>[] = [
     icon: 'FiUsers',
     target: 10000,
     suffix: '+',
-    label_en: 'Happy Clients',
-    label_ar: 'عميل سعيد',
+    label_en: 'Workers Recruited',
+    label_ar: 'عامل تم استقدامهم',
     sort_order: 1,
   },
   {
-    icon: 'FiBriefcase',
-    target: 500,
+    icon: 'FiMapPin',
+    target: 15,
     suffix: '+',
-    label_en: 'Projects Completed',
-    label_ar: 'مشروع منجز',
+    label_en: 'Source Countries',
+    label_ar: 'دولة مصدرة للعمالة',
     sort_order: 2,
   },
   {
-    icon: 'FiGlobe',
-    target: 15,
+    icon: 'FiClock',
+    target: 10,
     suffix: '+',
-    label_en: 'Countries Served',
-    label_ar: 'دولة مخدومة',
+    label_en: 'Years of Experience',
+    label_ar: 'سنوات من الخبرة',
     sort_order: 3,
   },
   {
-    icon: 'FiAward',
-    target: 99,
+    icon: 'FiStar',
+    target: 98,
     suffix: '%',
-    label_en: 'Success Rate',
-    label_ar: 'نسبة النجاح',
+    label_en: 'Client Satisfaction',
+    label_ar: 'نسبة رضا العملاء',
     sort_order: 4,
   },
 ];
 
 const LICENSING_ITEMS: Partial<LicensingItem>[] = [
   {
-    icon: 'FiFileText',
-    title_en: 'Commercial License',
-    title_ar: 'رخصة تجارية',
-    desc_en: 'Full commercial licensing for trading and business activities',
-    desc_ar: 'ترخيص تجاري كامل لأنشطة التجارة والأعمال',
-    tag_en: 'Popular',
-    tag_ar: 'شائع',
+    icon: 'FiShield',
+    title_en: 'Ministry of Human Resources & Social Development',
+    title_ar: 'وزارة الموارد البشرية والتنمية الاجتماعية',
+    desc_en: 'Officially licensed by the Ministry to provide recruitment services across the Kingdom of Saudi Arabia.',
+    desc_ar: 'مرخصون ومعتمدون رسمياً من الوزارة لتقديم خدمات الاستقدام في جميع أنحاء المملكة',
+    tag_en: 'Official License',
+    tag_ar: 'ترخيص رسمي',
     sort_order: 1,
   },
   {
-    icon: 'FiSettings',
-    title_en: 'Industrial License',
-    title_ar: 'رخصة صناعية',
-    desc_en: 'Manufacturing and industrial operation licensing',
-    desc_ar: 'ترخيص العمليات الصناعية والتصنيعية',
-    tag_en: '',
-    tag_ar: '',
+    icon: 'FiCheckCircle',
+    title_en: 'Musaned Platform',
+    title_ar: 'منصة مساند',
+    desc_en: "Registered and fully accredited on the Musaned e-recruitment platform — Saudi Arabia's official domestic worker portal.",
+    desc_ar: 'مسجلون ومعتمدون بالكامل في منصة مساند للاستقدام الإلكتروني — البوابة الرسمية للعمالة المنزلية',
+    tag_en: 'Accredited Platform',
+    tag_ar: 'منصة معتمدة',
     sort_order: 2,
   },
   {
-    icon: 'FiMonitor',
-    title_en: 'Professional License',
-    title_ar: 'رخصة مهنية',
-    desc_en: 'Professional services and consultancy licensing',
-    desc_ar: 'ترخيص الخدمات المهنية والاستشارات',
-    tag_en: 'New',
-    tag_ar: 'جديد',
+    icon: 'FiSettings',
+    title_en: 'International Quality Standards',
+    title_ar: 'معايير جودة دولية',
+    desc_en: 'We adhere to the highest professional and international standards with rigorous vetting and compliance protocols.',
+    desc_ar: 'نلتزم بأعلى المعايير المهنية والدولية مع برامج فحص صارمة وبروتوكولات امتثال',
+    tag_en: 'High Quality',
+    tag_ar: 'جودة عالية',
     sort_order: 3,
   },
 ];
@@ -162,34 +168,34 @@ const LICENSING_ITEMS: Partial<LicensingItem>[] = [
 const PROCESS_STEPS: Partial<ProcessStep>[] = [
   {
     step_number: 1,
-    title_en: 'Consultation',
-    title_ar: 'الاستشارة',
-    desc_en: 'Free initial consultation to understand your business needs',
-    desc_ar: 'استشارة أولية مجانية لفهم احتياجات عملك',
+    title_en: 'Submit Request',
+    title_ar: 'تقديم الطلب',
+    desc_en: 'Tell us your requirements — we will help you choose the right profile.',
+    desc_ar: 'أخبرنا بمتطلباتك — وسنساعدك في اختيار المرشح المناسب',
     sort_order: 1,
   },
   {
     step_number: 2,
-    title_en: 'Documentation',
-    title_ar: 'التوثيق',
-    desc_en: 'We prepare and handle all required paperwork',
-    desc_ar: 'نقوم بإعداد ومعالجة جميع الأوراق المطلوبة',
+    title_en: 'Select Candidates',
+    title_ar: 'اختيار المرشحين',
+    desc_en: 'Browse and select from pre-vetted candidates matched to your needs.',
+    desc_ar: 'تصفح واختر من بين المرشحين المعتمدين المطابقين لاحتياجاتك',
     sort_order: 2,
   },
   {
     step_number: 3,
-    title_en: 'Submission',
-    title_ar: 'التقديم',
-    desc_en: 'Submit applications to relevant government authorities',
-    desc_ar: 'تقديم الطلبات للجهات الحكومية المختصة',
+    title_en: 'Visa & Processing',
+    title_ar: 'التأشيرة والإجراءات',
+    desc_en: 'We handle all visa paperwork, government approvals, and travel arrangements.',
+    desc_ar: 'نتولى جميع أوراق التأشيرة والموافقات الحكومية وترتيبات السفر',
     sort_order: 3,
   },
   {
     step_number: 4,
-    title_en: 'Approval & Launch',
-    title_ar: 'الموافقة والإطلاق',
-    desc_en: 'Receive your license and start your business operations',
-    desc_ar: 'استلام رخصتك وبدء عمليات عملك',
+    title_en: 'Arrival & Handover',
+    title_ar: 'القدوم والتسليم',
+    desc_en: 'Worker arrives, we handle orientation and post-placement follow-up.',
+    desc_ar: 'يصل العامل ونتولى التوجيه والمتابعة بعد التسليم',
     sort_order: 4,
   },
 ];
@@ -386,6 +392,50 @@ async function seedCountries(ds: DataSource): Promise<void> {
   console.log(`  ✅ ${COUNTRIES.length} Countries seeded`);
 }
 
+async function seedHostingConfig(ds: DataSource): Promise<void> {
+  const repo = ds.getRepository(HostingConfig);
+
+  // Ensure table exists (seed runs with synchronize: false)
+  await repo.query(`
+    CREATE TABLE IF NOT EXISTS hosting_config (
+      id SERIAL PRIMARY KEY,
+      expiration_date TIMESTAMP NOT NULL,
+      last_notified_at TIMESTAMP,
+      is_active BOOLEAN NOT NULL DEFAULT true,
+      "createdAt" TIMESTAMP NOT NULL DEFAULT NOW(),
+      "updatedAt" TIMESTAMP NOT NULL DEFAULT NOW()
+    )
+  `);
+
+  const existing = await repo.findOne({ where: { id: 1 } });
+  if (existing) {
+    console.log('  ⏭  HostingConfig (id=1) already exists — skipping');
+    return;
+  }
+
+  const defaultExpiration = new Date();
+  defaultExpiration.setDate(defaultExpiration.getDate() + 30);
+
+  const config = repo.create({
+    id: 1,
+    expiration_date: defaultExpiration,
+    is_active: true,
+  });
+  await repo.save(config);
+
+  // Ensure id=1
+  if (config.id !== 1) {
+    await repo.query(`UPDATE hosting_config SET id = 1 WHERE id = $1`, [
+      config.id,
+    ]);
+    await repo.query(
+      `SELECT setval(pg_get_serial_sequence('hosting_config', 'id'), 1, true)`,
+    );
+  }
+
+  console.log('  ✅ HostingConfig (id=1) seeded — expires in 30 days');
+}
+
 // ── Main ───────────────────────────────────────────────────────────
 
 /**
@@ -449,6 +499,7 @@ async function main(): Promise<void> {
     await seedProcessSteps(dataSource);
     await seedServices(dataSource);
     await seedCountries(dataSource);
+    await seedHostingConfig(dataSource);
     console.log('\n🎉 Seed completed successfully');
   } catch (error) {
     console.error('\n❌ Seed failed:', error);

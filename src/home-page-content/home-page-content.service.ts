@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { HomePageContent } from './schema/home-page-content.schema';
@@ -15,6 +15,8 @@ import {
   ProcessStepResponseDto,
   SectionHeaderResponseDto,
 } from './dto/home-page-content-response.dto';
+import * as fs from 'fs';
+import * as path from 'path';
 
 /**
  * Supported locale codes for public API responses.
@@ -23,6 +25,8 @@ export type Locale = 'en' | 'ar';
 
 @Injectable()
 export class HomePageContentService {
+  private readonly logger = new Logger(HomePageContentService.name);
+
   constructor(
     @InjectRepository(HomePageContent)
     private readonly homePageContentRepository: Repository<HomePageContent>,
@@ -275,11 +279,24 @@ export class HomePageContentService {
     return this.homePageContentRepository.save(defaults);
   }
 
+  /**
+   * Returns only the WhatsApp number from home page content.
+   * Public-facing — useful for lightweight header/footer calls.
+   */
+  async getWhatsAppNumber(): Promise<{ whatsapp_number: string | null }> {
+    const entity = await this.findOne();
+    return { whatsapp_number: entity.hero_whatsapp_number ?? null };
+  }
+
   async uploadHeroImages(files: {
     image_en?: Express.Multer.File;
     image_ar?: Express.Multer.File;
   }): Promise<HeroImageUploadResponseDto> {
     const entity = await this.findOne();
+
+    // Capture old image paths before updating so we can delete them after save
+    const oldImageEn = entity.hero_background_image_en;
+    const oldImageAr = entity.hero_background_image_ar;
 
     const response: HeroImageUploadResponseDto = {};
 
@@ -295,6 +312,41 @@ export class HomePageContentService {
 
     await this.homePageContentRepository.save(entity);
 
+    // Delete old images after successful DB update
+    if (files.image_en && oldImageEn) {
+      this.deleteImageFile(oldImageEn);
+    }
+
+    if (files.image_ar && oldImageAr) {
+      this.deleteImageFile(oldImageAr);
+    }
+
     return response;
+  }
+
+  /**
+   * Deletes an image file from disk.
+   * Gracefully handles ENOENT (file already removed) by logging a warning.
+   */
+  private deleteImageFile(filePath: string): void {
+    // Strip leading slash to get relative path from project root
+    const relativePath = filePath.startsWith('/') ? filePath.slice(1) : filePath;
+    const absolutePath = path.join(process.cwd(), relativePath);
+
+    try {
+      fs.unlinkSync(absolutePath);
+    } catch (err: unknown) {
+      const error = err as NodeJS.ErrnoException;
+      if (error.code === 'ENOENT') {
+        this.logger.warn(
+          `Old image file already missing, skipping delete: ${relativePath}`,
+        );
+      } else {
+        this.logger.error(
+          `Failed to delete old image file: ${relativePath}`,
+          error.message,
+        );
+      }
+    }
   }
 }

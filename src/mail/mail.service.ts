@@ -62,6 +62,9 @@ export class MailService {
       return;
     }
 
+    const frontUrl = this.configService.get<string>('FRONTEND_URL', '');
+    const adminUrl = frontUrl ? `${frontUrl}/admin/contact-messages` : '#';
+
     await this.mailerService.sendMail({
       to: adminMail,
       subject: `New Contact Message from ${payload.name}`,
@@ -73,6 +76,41 @@ export class MailService {
         service: payload.service,
         country: payload.country,
         message: payload.message,
+        adminUrl,
+      },
+    });
+  }
+
+  async sendHostingExpiryNotification(
+    daysRemaining: number,
+    expirationDate: Date,
+  ): Promise<void> {
+    const adminMail = this.configService.get<string>('ADMIN_MAIL');
+    if (!adminMail) {
+      return;
+    }
+
+    const expiryDateStr = expirationDate.toLocaleDateString('ar-SA', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+
+    const sentDateStr = new Date().toLocaleDateString('ar-SA', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+
+    await this.mailerService.sendMail({
+      to: adminMail,
+      subject: 'تنبيه: استضافة الموقع ستنتهي خلال 5 أيام',
+      template: 'hosting-expiry-notification',
+      context: {
+        daysRemaining,
+        expiryDateStr,
+        sentDateStr,
       },
     });
   }

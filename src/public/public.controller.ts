@@ -56,6 +56,28 @@ export class PublicController {
     return this.homePageContentService.findPublic(locale);
   }
 
+  // ── WhatsApp Number ──────────────────────────────────────────
+
+  @Get('whatsapp-number')
+  @ApiOperation({ summary: 'Get WhatsApp number for contact buttons' })
+  @ApiResponse({
+    status: 200,
+    description: 'Returns the WhatsApp number from home page content',
+    schema: {
+      type: 'object',
+      properties: {
+        whatsapp_number: { type: 'string', nullable: true },
+      },
+    },
+  })
+  @ApiResponse({
+    status: 404,
+    description: 'Content not found — run seed first',
+  })
+  async getWhatsAppNumber(): Promise<{ whatsapp_number: string | null }> {
+    return this.homePageContentService.getWhatsAppNumber();
+  }
+
   // ── Services ─────────────────────────────────────────────────
 
   @Get('services')

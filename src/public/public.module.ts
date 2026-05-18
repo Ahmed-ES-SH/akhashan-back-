@@ -9,12 +9,13 @@ import { ServicesService } from '../services/services.service';
 import { CountriesService } from '../countries/countries.service';
 import { ContactMessagesService } from '../contact-messages/contact-messages.service';
 import { PublicController } from './public.controller';
-import { MailModule } from '../mail/mail.module';
 
 /**
  * Public API module.
  * Imports only the entities and services needed for unauthenticated endpoints.
  * No guards — all routes are publicly accessible.
+ *
+ * MailModule is NOT imported here — it is @Global() and available everywhere.
  */
 @Module({
   imports: [
@@ -24,7 +25,6 @@ import { MailModule } from '../mail/mail.module';
       Country,
       ContactMessage,
     ]),
-    MailModule,
   ],
   controllers: [PublicController],
   providers: [
