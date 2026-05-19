@@ -1,4 +1,4 @@
-ARG BUILD_NODE_VERSION=22.14.0-slim
+ARG BUILD_NODE_VERSION=22.14.0-alpine
 ARG RUNNER_NODE_VERSION=22.14.0-alpine
 
 FROM node:${BUILD_NODE_VERSION} AS dependencies
@@ -10,7 +10,7 @@ COPY package.json pnpm-lock.yaml ./
 RUN corepack enable && corepack prepare pnpm@10.12.1 --activate
 
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
-  pnpm install --frozen-lockfile
+  pnpm install --no-frozen-lockfile
 
 FROM node:${BUILD_NODE_VERSION} AS builder
 
